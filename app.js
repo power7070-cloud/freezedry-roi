@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
-const UNITS={small:{price:2495,kwh:1.0,trays:4,lbs:7,hrs:24},medium:{price:3195,kwh:1.4,trays:5,lbs:11,hrs:26},large:{price:3895,kwh:1.8,trays:6,lbs:16,hrs:28},xl:{price:5095,kwh:2.4,trays:7,lbs:24,hrs:30}};
+// kwh = average kW draw per Harvest Right FAQ (Small/Medium 990-1,210 W, Large ~1,500 W, X-Large ~1,700 W); real use is often lower as compressor/pump cycle
+const UNITS={small:{price:2495,kwh:1.1,trays:4,lbs:7,hrs:24},medium:{price:3195,kwh:1.1,trays:5,lbs:11,hrs:26},large:{price:3895,kwh:1.5,trays:6,lbs:16,hrs:28},xl:{price:5095,kwh:1.7,trays:7,lbs:24,hrs:30}};
 function calc(){
  const u=UNITS[$('unit').value];
  const price=+$('price').value||u.price, rate=+$('rate').value, batches=+$('batches').value;
